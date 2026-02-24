@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>50 JavaScript UI Projects - Single File</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f9;color:#222}
+section{padding:20px;border-bottom:1px solid #ddd}
+h2{margin-top:0}
+button{cursor:pointer}
+.hidden{display:none}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:#fff;padding:12px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.column{width:30%;min-height:120px;padding:10px;border:1px dashed #aaa;border-radius:6px}
+.draggable{padding:6px 8px;margin:6px 0;background:#e3f2fd;border-radius:4px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:6px;text-align:left}
+th{cursor:pointer;background:#eee}
+.sidebar{width:200px;background:#333;color:#fff;padding:10px;min-height:150px}
+.sidebar div{padding:6px}
+.progress{height:10px;background:#ddd;border-radius:6px;overflow:hidden}
+.progress>div{height:100%;background:#4caf50}
+.toast{position:fixed;right:10px;top:10px;background:#333;color:#fff;padding:10px;border-radius:6px;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.modal-box{background:#fff;padding:20px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1 style="padding:20px">50 JavaScript UI Projects (Single File)</h1>
+
+<!-- 1 Kanban -->
+<section>
+<h2>1. Kanban Board</h2>
+<div class="flex">
+<div class="column" data-col="todo"><b>Todo</b></div>
+<div class="column" data-col="doing"><b>Doing</b></div>
+<div class="column" data-col="done"><b>Done</b></div>
+</div>
+<input id="taskInput" placeholder="Task" />
+<button onclick="addTask()">Add</button>
+</section>
+
+<!-- 2 Dynamic Form Builder -->
+<section>
+<h2>2. Dynamic Form Builder</h2>
+<div id="formFields"></div>
+<button onclick="addField()">Add Field</button>
+</section>
+
+<!-- 3 Shopping Cart -->
+<section>
+<h2>3. Shopping Cart</h2>
+<div id="cart"></div>
+Total: $<span id="cartTotal">0</span>
+</section>
+
+<!-- 4 Sortable Table -->
+<section>
+<h2>4. Sortable Table</h2>
+<table id="sortTable"><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody></tbody></table>
+</section>
+
+<!-- 5 Theme -->
+<section>
+<h2>5. Theme Switch</h2>
+<button onclick="setTheme('light')">Light</button>
+<button onclick="setTheme('dark')">Dark</button>
+</section>
+
+<!-- 6 Sidebar -->
+<section>
+<h2>6. Dynamic Sidebar</h2>
+<div class="sidebar" id="sidebar"></div>
+</section>
+
+<!-- 7 Nested Comments -->
+<section>
+<h2>7. Comments</h2>
+<div id="comments"></div>
+<input id="commentText" placeholder="Comment" />
+<button onclick="addComment()">Add</button>
+</section>
+
+<!-- 8 Custom Dropdown -->
+<section>
+<h2>8. Custom Dropdown</h2>
+<div class="card" onclick="toggleDD()">Select ▼
+<div id="ddMenu" class="hidden">
+<div onclick="selectDD('A')">A</div>
+<div onclick="selectDD('B')">B</div>
+</div>
+</div>
+</section>
+
+<!-- 9 Markdown Preview -->
+<section>
+<h2>9. Markdown Preview</h2>
+<textarea id="md" rows="4" style="width:100%"></textarea>
+<div id="mdOut" class="card"></div>
+</section>
+
+<!-- 10 Breadcrumb -->
+<section>
+<h2>10. Breadcrumb</h2>
+<div id="breadcrumb"></div>
+<button onclick="nav('Home')">Home</button>
+<button onclick="nav('Products')">Products</button>
+<button onclick="nav('Item')">Item</button>
+</section>
+
+<!-- 11 Notes -->
+<section>
+<h2>11. Notes</h2>
+<input id="noteText" />
+<button onclick="addNote()">Add</button>
+<input id="noteSearch" placeholder="search" oninput="renderNotes()" />
+<div id="notes"></div>
+</section>
+
+<!-- 12 Expense Tracker -->
+<section>
+<h2>12. Expense Tracker</h2>
+<input id="expAmt" placeholder="amount" />
+<input id="expCat" placeholder="category" />
+<button onclick="addExp()">Add</button>
+<div id="expList"></div>
+</section>
+
+<!-- 13 Result Calculator -->
+<section>
+<h2>13. Result</h2>
+<input id="mark" placeholder="mark" />
+<button onclick="calcRes()">Calc</button>
+<div id="res"></div>
+</section>
+
+<!-- 14 Contact Manager -->
+<section>
+<h2>14. Contacts</h2>
+<input id="cName" placeholder="name" />
+<input id="cPhone" placeholder="phone" />
+<button onclick="addContact()">Add</button>
+<div id="contacts"></div>
+</section>
+
+<!-- 15 Product Filter -->
+<section>
+<h2>15. Product Filter</h2>
+<input id="priceMax" placeholder="max price" />
+<button onclick="renderProducts()">Filter</button>
+<div id="products"></div>
+</section>
+
+<!-- 16 Pagination Table -->
+<section>
+<h2>16. Pagination</h2>
+<input id="tblSearch" placeholder="search" oninput="renderPage()" />
+<div id="tbl"></div>
+</section>
+
+<!-- 17 Password Manager -->
+<section>
+<h2>17. Password Manager</h2>
+<input id="pwd" placeholder="text" />
+<button onclick="savePwd()">Save</button>
+<div id="pwds"></div>
+</section>
+
+<!-- 18 Bookmark -->
+<section>
+<h2>18. Bookmarks</h2>
+<input id="bm" placeholder="url" />
+<button onclick="addBM()">Add</button>
+<div id="bms"></div>
+</section>
+
+<!-- 19 Persistent Cart -->
+<section>
+<h2>19. Persistent Cart</h2>
+<button onclick="addPersist()">Add Item</button>
+<div id="pcart"></div>
+</section>
+
+<!-- 20 Form Autosave -->
+<section>
+<h2>20. Form Autosave</h2>
+<input id="draft" placeholder="type" />
+</section>
+
+<!-- 21 Carousel -->
+<section>
+<h2>21. Carousel</h2>
+<div id="carousel" class="card"></div>
+<button onclick="prevSlide()">Prev</button>
+<button onclick="nextSlide()">Next</button>
+</section>
+
+<!-- 22 Scroll Progress -->
+<div id="scrollBar" style="position:fixed;top:0;left:0;height:4px;background:#4caf50;width:0"></div>
+
+<!-- 23 Parallax -->
+<section style="height:200px;background:url('https://picsum.photos/800/200') center/cover fixed"></section>
+
+<!-- 24 Skill Progress -->
+<section>
+<h2>24. Skills</h2>
+<div class="progress"><div id="skill" style="width:0"></div></div>
+</section>
+
+<!-- 25 Chat Widget -->
+<section>
+<h2>25. Chat Widget</h2>
+<div class="card" id="chat"></div>
+<input id="chatIn" />
+<button onclick="sendChat()">Send</button>
+</section>
+
+<!-- 26 Typewriter -->
+<section>
+<h2>26. Typewriter</h2>
+<div id="type"></div>
+</section>
+
+<!-- 27 Modal -->
+<section>
+<h2>27. Modal</h2>
+<button onclick="openModal()">Open</button>
+</section>
+<div id="modal" class="modal hidden"><div class="modal-box">Hello<button onclick="closeModal()">X</button></div></div>
+
+<!-- 28 Tooltip -->
+<section>
+<h2>28. Tooltip</h2>
+<span onmouseover="tip(this,'Hello')" onmouseout="hideTip()">Hover me</span>
+<div id="tooltip" class="card hidden"></div>
+</section>
+
+<!-- 29 Accordion -->
+<section>
+<h2>29. Accordion</h2>
+<div onclick="toggleAcc(this)">Section</div>
+<div class="hidden">Content</div>
+</section>
+
+<!-- 30 Page Transition -->
+<section>
+<h2>30. Page Transition</h2>
+<button onclick="document.body.style.opacity=0;setTimeout(()=>document.body.style.opacity=1,500)">Fade</button>
+</section>
+
+<!-- 31 Weather -->
+<section>
+<h2>31. Weather</h2>
+<div id="weather"></div>
+</section>
+
+<!-- 32 Voting -->
+<section>
+<h2>32. Voting</h2>
+<button onclick="vote('A')">A</button>
+<button onclick="vote('B')">B</button>
+<div id="voteRes"></div>
+</section>
+
+<!-- 33 Quiz -->
+<section>
+<h2>33. Quiz</h2>
+<div id="quiz"></div>
+</section>
+
+<!-- 34 Seat Booking -->
+<section>
+<h2>34. Seats</h2>
+<div id="seats" class="flex"></div>
+</section>
+
+<!-- 35 Calendar -->
+<section>
+<h2>35. Calendar</h2>
+<div id="cal" class="flex"></div>
+</section>
+
+<!-- 36 Invoice -->
+<section>
+<h2>36. Invoice</h2>
+<input id="inv" placeholder="amount" />
+<button onclick="calcInv()">Calc</button>
+<div id="invOut"></div>
+</section>
+
+<!-- 37 File Drag -->
+<section>
+<h2>37. Drag File</h2>
+<div id="drop" class="card">Drop</div>
+</section>
+
+<!-- 38 Compare -->
+<section>
+<h2>38. Compare</h2>
+<div id="cmp"></div>
+</section>
+
+<!-- 39 Checkbox Filter -->
+<section>
+<h2>39. Checkbox Filter</h2>
+<label><input type="checkbox" onchange="renderChk()" value="A"/>A</label>
+<label><input type="checkbox" onchange="renderChk()" value="B"/>B</label>
+<div id="chk"></div>
+</section>
+
+<!-- 40 Step Bar -->
+<section>
+<h2>40. Steps</h2>
+<div id="steps"></div>
+</section>
+
+<!-- 41 Trello Mini -->
+<section>
+<h2>41. Mini Trello</h2>
+<div id="trello"></div>
+</section>
+
+<!-- 42 Admin -->
+<section>
+<h2>42. Admin</h2>
+<button onclick="document.getElementById('sidebar').classList.toggle('hidden')">Toggle Sidebar</button>
+</section>
+
+<!-- 43 Toast -->
+<section>
+<h2>43. Toast</h2>
+<button onclick="toast('Hello')">Show</button>
+</section>
+
+<!-- 44 Blog -->
+<section>
+<h2>44. Blog</h2>
+<div id="blog"></div>
+</section>
+
+<!-- 45 Pricing -->
+<section>
+<h2>45. Pricing</h2>
+<select id="plan"><option value="10">Basic</option><option value="20">Pro</option></select>
+<button onclick="price()">Calc</button>
+<div id="price"></div>
+</section>
+
+<!-- 46 Leaderboard -->
+<section>
+<h2>46. Leaderboard</h2>
+<div id="lead"></div>
+</section>
+
+<!-- 47 Tabs -->
+<section>
+<h2>47. Tabs</h2>
+<button onclick="tab('t1')">T1</button>
+<button onclick="tab('t2')">T2</button>
+<div id="t1">One</div>
+<div id="t2" class="hidden">Two</div>
+</section>
+
+<!-- 48 Poll -->
+<section>
+<h2>48. Poll</h2>
+<button onclick="poll('yes')">Yes</button>
+<button onclick="poll('no')">No</button>
+<div id="poll"></div>
+</section>
+
+<!-- 49 Chat UI -->
+<section>
+<h2>49. Chat UI</h2>
+<div id="chat2"></div>
+<input id="chat2in" />
+<button onclick="chat2()">Send</button>
+</section>
+
+<!-- 50 Portfolio -->
+<section>
+<h2>50. Portfolio</h2>
+<div class="card">Your Name - Projects</div>
+</section>
+
+<script>
+/* 1 Kanban */
+function addTask(){let t=document.createElement('div');t.className='draggable';t.draggable=true;t.textContent=taskInput.value;taskInput.value='';t.ondragstart=e=>e.dataTransfer.setData('text',t.textContent);document.querySelector('[data-col="todo"]').appendChild(t)}
+document.querySelectorAll('.column').forEach(c=>{c.ondragover=e=>e.preventDefault();c.ondrop=e=>{let txt=e.dataTransfer.getData('text');let el=[...document.querySelectorAll('.draggable')].find(x=>x.textContent==txt);c.appendChild(el)}})
+
+/* 2 */
+function addField(){let d=document.createElement('div');d.innerHTML='<input/><button onclick="this.parentNode.remove()">X</button>';formFields.appendChild(d)}
+
+/* 3 */
+let cartData=[{n:'Apple',p:2,q:1}];function renderCart(){cart.innerHTML='';let tot=0;cartData.forEach((i,idx)=>{tot+=i.p*i.q;cart.innerHTML+=i.n+' <input type=number value='+i.q+' onchange="cartData['+idx+'].q=this.value;renderCart()"/><br>'});cartTotal.textContent=tot}renderCart()
+
+/* 4 */
+let people=[{n:'A',a:20},{n:'B',a:25}];function renderTable(){let tb=sortTable.querySelector('tbody');tb.innerHTML='';people.forEach(p=>tb.innerHTML+=`<tr><td>${p.n}</td><td>${p.a}</td></tr>`)}renderTable();sortTable.querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{people.sort((x,y)=>i?x.a-y.a:x.n.localeCompare(y.n));renderTable()})
+
+/* 5 */
+function setTheme(t){localStorage.theme=t;document.body.style.background=t=='dark'?'#222':'#f4f6f9';document.body.style.color=t=='dark'?'#fff':'#222'};setTheme(localStorage.theme||'light')
+
+/* 6 */
+let menu=['Home','About','Contact'];sidebar.innerHTML=menu.map(m=>'<div>'+m+'</div>').join('')
+
+/* 7 */
+function addComment(){let d=document.createElement('div');d.textContent=commentText.value;comments.appendChild(d);commentText.value=''}
+
+/* 8 */
+function toggleDD(){ddMenu.classList.toggle('hidden')}function selectDD(v){ddMenu.parentNode.firstChild.textContent=v}
+
+/* 9 */
+md.oninput=()=>mdOut.innerHTML=md.value.replace(/\*(.*?)\*/g,'<b>$1</b>')
+
+/* 10 */
+let path=[];function nav(p){path.push(p);breadcrumb.textContent=path.join(' > ')}
+
+/* 11 */
+let notes=JSON.parse(localStorage.notes||'[]');function addNote(){notes.push(noteText.value);localStorage.notes=JSON.stringify(notes);renderNotes()}function renderNotes(){let s=noteSearch.value||'';notes.filter(n=>n.includes(s)).forEach(n=>{});notes.innerHTML='';notes.forEach(n=>notes.innerHTML+=n+'<br>')}renderNotes()
+
+/* 12 */
+let exps=[];function addExp(){exps.push({a:+expAmt.value,c:expCat.value});expList.innerHTML=JSON.stringify(exps)}
+
+/* 13 */
+function calcRes(){let m=+mark.value;res.textContent=m>=50?'Pass':'Fail'}
+
+/* 14 */
+let contactsArr=[];function addContact(){contactsArr.push({n:cName.value,p:cPhone.value});contacts.innerHTML=JSON.stringify(contactsArr)}
+
+/* 15 */
+let prods=[{n:'P1',p:10},{n:'P2',p:30}];function renderProducts(){let m=priceMax.value||999;products.innerHTML=prods.filter(p=>p.p<=m).map(p=>p.n).join(',')}
+
+/* 16 */
+let rows=[...Array(30)].map((_,i)=>'Row '+i);let page=0;function renderPage(){let s=tblSearch.value||'';let f=rows.filter(r=>r.includes(s));tbl.innerHTML=f.slice(page*5,page*5+5).join('<br>')}renderPage()
+
+/* 17 */
+let pw=[];function savePwd(){pw.push(btoa(pwd.value));pwds.textContent=pw.join(',')}
+
+/* 18 */
+let bmsArr=[];function addBM(){bmsArr.push(bm.value);bms.textContent=bmsArr.join(',')}
+
+/* 19 */
+let pc=JSON.parse(localStorage.pcart||'[]');function addPersist(){pc.push('Item');localStorage.pcart=JSON.stringify(pc);pcart.textContent=pc}
+pcart.textContent=pc
+
+/* 20 */
+draft.value=localStorage.draft||'';draft.oninput=()=>localStorage.draft=draft.value
+
+/* 21 */
+let slides=['One','Two','Three'];let si=0;function showSlide(){carousel.textContent=slides[si]}function nextSlide(){si=(si+1)%slides.length;showSlide()}function prevSlide(){si=(si-1+slides.length)%slides.length;showSlide()}showSlide();setInterval(nextSlide,3000)
+
+/* 22 */
+window.onscroll=()=>scrollBar.style.width=(scrollY/(document.body.scrollHeight-innerHeight))*100+'%'
+
+/* 24 */
+window.addEventListener('scroll',()=>{if(window.scrollY>100)skill.style.width='80%'})
+
+/* 25 */
+function sendChat(){chat.innerHTML+=chatIn.value+'<br>';chatIn.value=''}
+
+/* 26 */
+let words=['Hello','World'];let wi=0;setInterval(()=>{type.textContent=words[wi%words.length];wi++},1000)
+
+/* 27 */
+function openModal(){modal.classList.remove('hidden')}function closeModal(){modal.classList.add('hidden')}
+
+/* 28 */
+function tip(el,t){tooltip.textContent=t;tooltip.style.left=el.getBoundingClientRect().left+'px';tooltip.classList.remove('hidden')}function hideTip(){tooltip.classList.add('hidden')}
+
+/* 29 */
+function toggleAcc(el){el.nextElementSibling.classList.toggle('hidden')}
+
+/* 31 */
+weather.textContent='25°C Sunny'
+
+/* 32 */
+let votes={A:0,B:0};function vote(v){votes[v]++;let tot=votes.A+votes.B;voteRes.textContent=`A ${votes.A/tot*100||0}% B ${votes.B/tot*100||0}%`}
+
+/* 33 */
+quiz.innerHTML='2+2?<button onclick="alert(4)">4</button>'
+
+/* 34 */
+for(let i=0;i<20;i++){let s=document.createElement('div');s.textContent=i;s.onclick=()=>s.style.background='green';seats.appendChild(s)}
+
+/* 35 */
+for(let i=1;i<=30;i++){let d=document.createElement('div');d.textContent=i;cal.appendChild(d)}
+
+/* 36 */
+function calcInv(){let a=+inv.value;invOut.textContent=a*1.18}
+
+/* 37 */
+drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();drop.textContent=e.dataTransfer.files[0].name}
+
+/* 38 */
+cmp.textContent='Compare feature'
+
+/* 39 */
+function renderChk(){let vals=[...document.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);chk.textContent=vals}
+
+/* 40 */
+steps.textContent='Step 1 > Step 2 > Step 3'
+
+/* 41 */
+trello.textContent='Mini Trello'
+
+/* 43 */
+function toast(t){let d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+
+/* 44 */
+blog.textContent='Blog posts'
+
+/* 45 */
+function price(){price.textContent=plan.value}
+
+/* 46 */
+lead.textContent='A:10 B:8'
+
+/* 47 */
+function tab(id){t1.classList.add('hidden');t2.classList.add('hidden');document.getElementById(id).classList.remove('hidden')}
+
+/* 48 */
+let pollData=JSON.parse(localStorage.poll||'{"yes":0,"no":0}');function poll(v){pollData[v]++;localStorage.poll=JSON.stringify(pollData);poll.textContent=JSON.stringify(pollData)}
+
+/* 49 */
+function chat2(){chat2.innerHTML+=chat2in.value+'<br>';chat2in.value=''}
+</script>
+</body>
+</html>
